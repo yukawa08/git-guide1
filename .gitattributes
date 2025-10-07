@@ -1,0 +1,70 @@
+# --- БАЗА: переводы строк и кодировки ---
+# Нормализуем всё как текст, сохраняем LF в репозитории
+*               text=auto eol=lf
+
+# Скрипты, конфиги и код — однозначно LF
+*.py            text eol=lf
+*.pyi           text eol=lf
+*.toml          text eol=lf
+*.yaml          text eol=lf
+*.yml           text eol=lf
+*.json          text eol=lf
+*.ini           text eol=lf
+*.env.example   text eol=lf
+Dockerfile      text eol=lf
+*.sh            text eol=lf
+*.sql           text eol=lf
+*.md            text eol=lf
+LICENSE         text eol=lf
+
+# Windows-скрипты, если есть — CRLF на рабочей копии (repo всё равно LF-нормализует)
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+*.ps1           text eol=crlf
+
+# --- ДИФФЫ: делаем читаемыми ---
+# requirements/lock-файлы как текст (без бинарных хаков)
+requirements.txt        text diff
+poetry.lock             text diff
+Pipfile.lock            text diff
+package-lock.json       text diff
+yarn.lock               text diff
+
+# Alembic миграции часто читаем в ревью
+versions/*.py           text diff=python
+
+# SQL диффы
+*.sql                   text diff=sql
+
+# Jupyter: трекаем, но как бинарь (дифф обычно шумный); лучше хранить .py через jupytext
+*.ipynb                 binary
+
+# Бинарные/медийные — бинарь (или отправьте в LFS, см. ниже)
+*.png                   binary
+*.jpg                   binary
+*.jpeg                  binary
+*.gif                   binary
+*.svg                   text
+*.pdf                   binary
+*.zip                   binary
+*.tar.gz                binary
+
+# --- GitHub Linguist: корректная статистика по языкам ---
+# Не считаем сгенерированное (Alembic версии) в статистику
+migrations/**           linguist-generated
+migrations/versions/**  linguist-generated
+
+# Вендорные/сгенерированные артефакты (если окажутся в репо)
+*.min.js                linguist-vendored
+*.map                   linguist-vendored
+
+# --- ПАКЕТИРОВАНИЕ: не включать мусор в архивы (git archive) ---
+.github/**              export-ignore
+.gitlab/**              export-ignore
+.devcontainer/**        export-ignore
+.vscode/**              export-ignore
+.idea/**                export-ignore
+tests/**                export-ignore
+docs/**                 export-ignore
+docker-compose.yml      export-ignore
+.env                    export-ignore
